@@ -10,10 +10,11 @@ the pieces below are used from Python and exercised by the tests. The design is 
 ## What works so far
 
 - Value types for documents, chunks and search results, the default settings, and the error types.
+- Reading a corpus: a folder of `.md`/`.txt` files, or a JSONL file with one document per line.
+- Chunking by token count, with character offsets back into the source document.
 
 ## Still to come
 
-- Corpus loading and chunking
 - The vector index
 - Embeddings and ingestion
 - Reranking and two-stage retrieval
