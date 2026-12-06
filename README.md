@@ -15,10 +15,11 @@ the pieces below are used from Python and exercised by the tests. The design is 
 - A single-file SQLite index with exact cosine search over chunk embeddings.
 - Embeddings from any sentence-transformers model (default `BAAI/bge-small-en-v1.5`).
 - Incremental ingestion: new documents are added, changed ones re-embedded, removed ones dropped.
+- Optional cross-encoder reranking of the best candidates.
+- A `Retriever` that runs both stages and returns passages with both scores.
 
 ## Still to come
 
-- Reranking and two-stage retrieval
 - Retrieval evaluation
 - Answers with citations and the `rag` command line
 - A sample corpus, a benchmark script and measured results
