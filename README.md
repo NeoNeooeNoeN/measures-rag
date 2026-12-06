@@ -13,10 +13,11 @@ the pieces below are used from Python and exercised by the tests. The design is 
 - Reading a corpus: a folder of `.md`/`.txt` files, or a JSONL file with one document per line.
 - Chunking by token count, with character offsets back into the source document.
 - A single-file SQLite index with exact cosine search over chunk embeddings.
+- Embeddings from any sentence-transformers model (default `BAAI/bge-small-en-v1.5`).
+- Incremental ingestion: new documents are added, changed ones re-embedded, removed ones dropped.
 
 ## Still to come
 
-- Embeddings and ingestion
 - Reranking and two-stage retrieval
 - Retrieval evaluation
 - Answers with citations and the `rag` command line
@@ -29,6 +30,8 @@ Python 3.12 or newer. From this folder, in PowerShell:
 ```powershell
 py -3.13 -m venv .venv
 .venv\Scripts\python -m pip install --upgrade pip
+# NVIDIA GPU only. PyPI's Windows build of PyTorch is CPU-only, so install a CUDA build first:
+.venv\Scripts\python -m pip install torch --index-url https://download.pytorch.org/whl/cu132
 .venv\Scripts\python -m pip install -e ".[dev]"
 .venv\Scripts\python -m pytest
 ```
